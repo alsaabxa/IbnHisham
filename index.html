@@ -1125,7 +1125,7 @@ function reportSignature(e,y,m,type){
  const x=reportMonthlySignatures[key+'|'+type]||reportMonthlySignatures[key+'|all'];
  const data=x&&x.data;
  const img=typeof data==='string'&&/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/i.test(data)?'<img alt="توقيع الموظفة" src="'+data+'" style="display:block;max-width:100%;max-height:30px;margin:auto;object-fit:contain">':'';
- if(!isEmployeePortalPage()||!/^\d{4}-\d{2}$/.test(month)||month>window.__portalCurrentMonth)return img;
+ if(!isEmployeePortalPage()||!/^\d{4}-\d{2}$/.test(month))return img;
  return img+'<button class="no-print monthly-sign-btn" type="button" onclick="openMonthlySignature(\''+month+'\',\''+type+'\')">'+(img?'تعديل':'توقيع')+'</button>';
 }
 function signatureDateParts(value){
